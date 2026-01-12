@@ -92,7 +92,7 @@ minecraft {
 
         server {
             property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
+            //args '--nogui'
             property 'mixin.env.remapRefMap', 'true' //mixin
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg" //mixin
         }
@@ -154,6 +154,9 @@ dependencies {
     // implementation fg.deobf("blank:coolmod-${mc_version}:${coolmod_version}")
     implementation fg.deobf("curse.maven:citadel-331936:6702068")
     implementation fg.deobf('curse.maven:iceandfire-264231:5633453')
+//    implementation fg.deobf('curse.maven:lootr-361276:7263076')
+
+//    implementation fg.deobf('curse.maven:iafspellbooks-977855:7413433')
 
 
     // For more info:

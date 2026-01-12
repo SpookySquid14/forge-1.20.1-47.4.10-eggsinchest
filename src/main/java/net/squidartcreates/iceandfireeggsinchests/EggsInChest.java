@@ -7,10 +7,13 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.squidartcreates.iceandfireeggsinchests.config.EggsInChestConfigCommon;
 import net.squidartcreates.iceandfireeggsinchests.loot.EggLootModifier;
 import org.slf4j.Logger;
 
@@ -30,12 +33,17 @@ public class EggsInChest
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        //Register Config File
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EggsInChestConfigCommon.SPEC, String.format("%s-common.toml", EggsInChest.MODID));
+
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
         EggLootModifier.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
+
+
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

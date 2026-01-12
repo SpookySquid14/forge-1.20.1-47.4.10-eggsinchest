@@ -66,14 +66,15 @@ public class AddEggModifier  extends LootModifier {
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
 
-        for (LootItemCondition condition : this.conditions) {
-            if (!condition.test(context)) {
-                return generatedLoot;
-            }
-        }
+//        for (LootItemCondition condition : this.conditions) {
+//            if (!condition.test(context)) {
+//                return generatedLoot;
+//            }
+//        }
 
-        int numberOfEggs = context.getRandom().nextInt(3) + 1;
-        System.out.println(numberOfEggs + " eggs generating");
+        //Sets a random bundle of 1 to 3 eggs
+        //int numberOfEggs = context.getRandom().nextInt(3) + 1;
+//        System.out.println(numberOfEggs + " eggs generating");
 
         switch (eggType.toLowerCase()) {
             case "fire":
@@ -88,14 +89,20 @@ public class AddEggModifier  extends LootModifier {
             default:
                 eggVariantList = null;
         }
-        if (eggVariantList != null) {
-            for (int i = 0; i < numberOfEggs; i++) {
-                colorValue = context.getRandom().nextInt(eggVariantList.length);
-                randomEgg = eggVariantList[colorValue].get();
-                generatedLoot.add(new ItemStack(randomEgg));
-                System.out.println("egg " + i);
-            }
-        }
+        //If statement using the groupings of 1 to 3 eggs
+//        if (eggVariantList != null) {
+//            for (int i = 0; i < numberOfEggs; i++) {
+//                colorValue = context.getRandom().nextInt(eggVariantList.length);
+//                randomEgg = eggVariantList[colorValue].get();
+//                generatedLoot.add(new ItemStack(randomEgg));
+//                System.out.println("egg " + i);
+//            }
+//        }
+
+        //Alt variation that only ever adds one egg to a chest
+        colorValue = context.getRandom().nextInt(eggVariantList.length);
+        randomEgg = eggVariantList[colorValue].get();
+        generatedLoot.add(new ItemStack(randomEgg));
         return generatedLoot;
     }
 

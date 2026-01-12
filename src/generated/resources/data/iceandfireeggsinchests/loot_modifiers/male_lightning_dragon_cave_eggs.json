@@ -6,7 +6,7 @@
       "loot_table_id": "iceandfire:chest/lightning_dragon_male_cave"
     },
     {
-      "chance": 0.4,
+      "chance": 0.075,
       "condition": "minecraft:random_chance"
     }
   ],
